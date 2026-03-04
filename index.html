@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aeth's Fórum - Mestre da Programação</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #5865F2;
+            --secondary: #EB459E;
+            --dark: #0a0a0f;
+            --darker: #050508;
+            --card: #111118;
+            --card-hover: #1a1a25;
+            --text: #ffffff;
+            --text-muted: #b5b5b5;
+            --accent: #00d4ff;
+            --success: #3ba55d;
+            --warning: #faa81a;
+            --danger: #ed4245;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Background Animado */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(88, 101, 242, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(235, 69, 158, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            from { transform: translateY(100vh) translateX(0); }
+            to { transform: translateY(-10vh) translateX(100px); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(88, 101, 242, 0.5)); }
+            to { filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.5)); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 20px rgba(88, 101, 242, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(88, 101, 242, 0.6);
+        }
+
+        .btn-secondary {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .btn-secondary:hover {
+            background: var(--card-hover);
+            border-color: var(--accent);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin: 4rem 0 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Language Grid */
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .lang-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .lang-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.03));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .lang-card:hover::before {
+            opacity: 1;
+        }
+
+        .lang-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .lang-icon {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+            transition: transform 0.3s;
+        }
+
+        .lang-card:hover .lang-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .lang-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .lang-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .lang-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            padding: 0.3rem 0.8rem;
+            background: rgba(88, 101, 242, 0.2);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--accent);
+            border: 1px solid rgba(88, 101, 242, 0.3);
+        }
+
+        /* Tutorial Sections */
+        .tutorial-section {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 3rem;
+            margin: 3rem 0;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .tutorial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tutorial-card {
+            background: var(--dark);
+            border-radius: 16px;
+            padding: 2rem;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s;
+        }
+
+        .tutorial-card:hover {
+            transform: translateX(10px);
+            background: var(--card-hover);
+        }
+
+        .tutorial-card h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tutorial-card ul {
+            list-style: none;
+            color: var(--text-muted);
+        }
+
+        .tutorial-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .tutorial-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+        }
+
+        /* Code Editor Section */
+        .editor-section {
+            margin: 4rem 0;
+        }
+
+        .editor-container {
+            background: #1e1e2e;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .editor-header {
+            background: #181825;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .editor-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+
+        .editor-title {
+            margin-left: 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .editor-body {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            min-height: 400px;
+        }
+
+        .editor-sidebar {
+            background: #16161e;
+            padding: 1rem;
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .file-tree {
+            list-style: none;
+        }
+
+        .file-tree li {
+            padding: 0.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        .file-tree li:hover {
+            background: rgba(255,255,255,0.05);
+            color: var(--text);
+        }
+
+        .file-tree li.active {
+            background: rgba(88, 101, 242, 0.2);
+            color: var(--accent);
+        }
+
+        .editor-code {
+            padding: 2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            overflow-x: auto;
+            white-space: pre;
+            color: #a6accd;
+        }
+
+        .code-keyword { color: #c792ea; }
+        .code-function { color: #82aaff; }
+        .code-string { color: #c3e88d; }
+        .code-comment { color: #676e95; font-style: italic; }
+        .code-number { color: #f78c6c; }
+
+        /* Tips & Tricks */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .tip-card {
+            background: linear-gradient(135deg, var(--card), var(--dark));
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent), var(--secondary));
+        }
+
+        .tip-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: rgba(255,255,255,0.05);
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+
+        .tip-card h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .tip-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Interactive Terminal */
+        .terminal {
+            background: #0c0c0c;
+            border-radius: 12px;
+            padding: 2rem;
+            font-family: 'JetBrains Mono', monospace;
+            margin: 2rem 0;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .terminal-line {
+            margin: 0.5rem 0;
+            opacity: 0;
+            animation: typeIn 0.5s forwards;
+        }
+
+        @keyframes typeIn {
+            to { opacity: 1; }
+        }
+
+        .terminal-prompt {
+            color: var(--success);
+        }
+
+        .terminal-command {
+            color: var(--text);
+        }
+
+        .terminal-output {
+            color: var(--text-muted);
+            margin-left: 1.5rem;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 18px;
+            background: var(--accent);
+            animation: blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Owner Profile Section - EXATO como na imagem */
+        .owner-section {
+            margin-top: 6rem;
+            padding: 4rem 2rem;
+            background: linear-gradient(to top, rgba(88, 101, 242, 0.1), transparent);
+        }
+
+        .owner-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #1a1a20;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .owner-banner {
+            height: 200px;
+            background: linear-gradient(135deg, #2d2d3a, #1a1a25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .owner-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/></svg>');
+            background-size: 50px 50px;
+        }
+
+        .owner-avatar-wrapper {
+            position: relative;
+            margin-top: -60px;
+            margin-left: 2rem;
+            display: inline-block;
+        }
+
+        .owner-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 6px solid #1a1a20;
+            background: #2d2d3a;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .owner-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .owner-status {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            width: 24px;
+            height: 24px;
+            background: #3ba55d;
+            border-radius: 50%;
+            border: 4px solid #1a1a20;
+        }
+
+        .owner-info {
+            padding: 1rem 2rem 2rem;
+        }
+
+        .owner-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .owner-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            font-style: italic;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .owner-badges {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .badge {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 0.8rem;
+        }
+
+        .badge-owner {
+            background: #5865F2;
+            color: white;
+        }
+
+        .badge-verified {
+            background: #3ba55d;
+            color: white;
+        }
+
+        .owner-username {
+            color: #b5b5b5;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .owner-servers {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #b5b5b5;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .server-icons {
+            display: flex;
+        }
+
+        .server-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #5865F2;
+            margin-left: -5px;
+            border: 2px solid #1a1a20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+        }
+
+        .owner-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: none;
+            background: #2d2d3a;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.8rem;
+        }
+
+        .action-btn:hover {
+            background: #3d3d4a;
+            transform: translateY(-2px);
+        }
+
+        .action-btn i {
+            font-size: 1.2rem;
+        }
+
+        .owner-about {
+            background: #25252c;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-title {
+            color: #b5b5b5;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .about-content h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 2px;
+        }
+
+        .about-content p {
+            color: #b5b5b5;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .discord-link {
+            color: #00aff4;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .owner-since {
+            color: #b5b5b5;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .owner-note {
+            background: #1e1e25;
+            border-radius: 8px;
+            padding: 1rem;
+            color: #b5b5b5;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--dark);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-text {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .editor-body { grid-template-columns: 1fr; }
+            .owner-actions { flex-wrap: wrap; }
+            .action-btn { flex: 1 1 40%; }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            z-index: 1001;
+            background: transparent;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        /* Search Box */
+        .search-box {
+            max-width: 600px;
+            margin: 2rem auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: var(--card);
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(88, 101, 242, 0.3);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Cheat Sheet */
+        .cheat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .cheat-item {
+            background: var(--dark);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+        }
+
+        .cheat-key {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .cheat-desc {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Copy Button */
+        .copy-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 6px;
+            color: var(--text);
+            cursor: pointer;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .code-block:hover .copy-btn {
+            opacity: 1;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary);
+        }
+
+        .code-block {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <header>
+        <nav>
+            <div class="logo">⚡ Aeth's Fórum</div>
+            <ul class="nav-links">
+                <li><a href="#linguagens">Linguagens</a></li>
+                <li><a href="#tutoriais">Tutoriais</a></li>
+                <li><a href="#editores">Editores</a></li>
+                <li><a href="#macetes">Macetes</a></li>
+                <li><a href="#terminal">Terminal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Torne-se um Mestre da Programação</h1>
+        <p>Do zero ao profissional. Aprenda Python, Java, Lua, Rust e muito mais. Edição, truques, clipes e todos os segredos da programação moderna.</p>
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="🔍 Buscar linguagem, comando ou tutorial..." id="searchInput">
+        </div>
+        <div class="cta-buttons">
+            <a href="#linguagens" class="btn btn-primary">Começar Agora</a>
+            <a href="#macetes" class="btn btn-secondary">Ver Macetes</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <section id="linguagens" class="fade-in">
+            <div class="section-header">
+                <h2>🚀 Linguagens de Programação</h2>
+                <p>Domine as tecnologias mais demandadas do mercado</p>
+            </div>
+            
+            <div class="lang-grid">
+                <div class="lang-card" onclick="showDetails('python')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.python.org/57efde3ffbf29a95b1708f12bf220ba74a16c1e2.png" alt="Python" class="lang-icon">
+                    <h3>Python</h3>
+                    <p>Linguagem versátil, perfeita para iniciantes. Usada em IA, Data Science, Web e automação.</p>
+                    <div class="lang-tags">
+                        <span class="tag">Iniciante</span>
+                        <span class="tag">IA/ML</span>
+                        <span class="tag">Web</span>
+                    </div>
+                </div>
+
+                <div class="lang-card" onclick="showDetails('java')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/upload.wikimedia.org/b4054f503471b50ab27a93b6631b45e572862e2e.png" alt="Java" class="lang-icon">
+                    <h3>Java</h3>
+                    <p>Robusta e escalável. Domine Android, enterprise applications e sistemas distribuídos.</p>
+                    <div class="lang-tags">
+                        <span class="tag">Enterprise</span>
+                        <span class="tag">Android</span>
+                        <span class="tag">OOP</span>
+                    </div>
+                </div>
+
+                <div class="lang-card" onclick="showDetails('lua')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/upload.wikimedia.org/8fe505ada4a14ae47bce2517d8449fad627273a5.png" alt="Lua" class="lang-icon">
+                    <h3>Lua</h3>
+                    <p>Leve e embutível. Essencial para Roblox, WoW, Garry's Mod e game development.</p>
+                    <div class="lang-tags">
+                        <span class="tag">Games</span>
+                        <span class="tag">Embarcado</span>
+                        <span class="tag">Scripts</span>
+                    </div>
+                </div>
+
+                <div class="lang-card" onclick="showDetails('rust')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/rust-lang.org/6dde50a5ee907ea8ddbccfb2f6e3accd8e4550ac.png" alt="Rust" class="lang-icon">
+                    <h3>Rust</h3>
+                    <p>Performance e segurança de memória. O futuro dos sistemas e WebAssembly.</p>
+                    <div class="lang-tags">
+                        <span class="tag">Systems</span>
+                        <span class="tag">WebAssembly</span>
+                        <span class="tag">Seguro</span>
+                    </div>
+                </div>
+
+                <div class="lang-card" onclick="showDetails('javascript')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/upload.wikimedia.org/de25bae64961c26467ff6693c3eb5ab33665a4bf.png" alt="JavaScript" class="lang-icon">
+                    <h3>JavaScript</h3>
+                    <p>A linguagem da web. Frontend, backend (Node.js), mobile e desktop.</p>
+                    <div class="lang-tags">
+                        <span class="tag">Web</span>
+                        <span class="tag">Full Stack</span>
+                        <span class="tag">Mobile</span>
+                    </div>
+                </div>
+
+                <div class="lang-card" onclick="showDetails('typescript')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/upload.wikimedia.org/032ecd4208118aff4dafa83adfb4f0208554f696.png" alt="TypeScript" class="lang-icon">
+                    <h3>TypeScript</h3>
+                    <p>JavaScript com superpoderes. Tipagem estática para projetos escaláveis.</p>
+                    <div class="lang-tags">
+                        <span class="tag">Tipagem</span>
+                        <span class="tag">Enterprise</span>
+                        <span class="tag">Angular/React</span>
+                    </div>
+                </div>
+
+                <div class="lang-card" onclick="showDetails('go')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/go.dev/cd12b8db651ce4d0aaa21dd509645ca0fdb92eae.png" alt="Go" class="lang-icon">
+                    <h3>Go</h3>
+                    <p>Google's language. Concorrência nativa, microserviços e cloud native.</p>
+                    <div class="lang-tags">
+                        <span class="tag">Cloud</span>
+                        <span class="tag">Microservices</span>
+                        <span class="tag">Rápido</span>
+                    </div>
+                </div>
+
+                <div class="lang-card" onclick="showDetails('csharp')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/upload.wikimedia.org/82f44b04f2a8cd5adf617c54386d1007152e2d5a.png" alt="C#" class="lang-icon">
+                    <h3>C#</h3>
+                    <p>Microsoft power. Unity games, .NET applications e enterprise solutions.</p>
+                    <div class="lang-tags">
+                        <span class="tag">Unity</span>
+                        <span class="tag">.NET</span>
+                        <span class="tag">Games</span>
+                    </div>
+                </div>
+
+                <div class="lang-card" onclick="showDetails('cpp')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/upload.wikimedia.org/a86447af9940da0ac9ece3496d8cf04c2ccfb821.png" alt="C++" class="lang-icon">
+                    <h3>C/C++</h3>
+                    <p>Performance máxima. Sistemas operacionais, games engines e hardware.</p>
+                    <div class="lang-tags">
+                        <span class="tag">Performance</span>
+                        <span class="tag">Games</span>
+                        <span class="tag">OS</span>
+                    </div>
+                </div>
+
+                <div class="lang-card" onclick="showDetails('swift')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/developer.apple.com/0a25a27bb8446a7a299bb5b2889e7356c2d7bb57.png" alt="Swift" class="lang-icon">
+                    <h3>Swift</h3>
+                    <p>Apple ecosystem. iOS, macOS, watchOS apps nativas e performáticas.</p>
+                    <div class="lang-tags">
+                        <span class="tag">iOS</span>
+                        <span class="tag">Apple</span>
+                        <span class="tag">Mobile</span>
+                    </div>
+                </div>
+
+                <div class="lang-card" onclick="showDetails('kotlin')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/upload.wikimedia.org/bf247443a2546952f0a8d5246f7c5737dca78c4f.png" alt="Kotlin" class="lang-icon">
+                    <h3>Kotlin</h3>
+                    <p>Moderno e conciso. Android oficial, backend e multiplataforma.</p>
+                    <div class="lang-tags">
+                        <span class="tag">Android</span>
+                        <span class="tag">Moderno</span>
+                        <span class="tag">Conciso</span>
+                    </div>
+                </div>
+
+                <div class="lang-card" onclick="showDetails('php')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/upload.wikimedia.org/524825e2aa312576b5a284a2e36291ef461e52d3.png" alt="PHP" class="lang-icon">
+                    <h3>PHP</h3>
+                    <p>Poder server-side. WordPress, Laravel e 80% da web mundial.</p>
+                    <div class="lang-tags">
+                        <span class="tag">Web</span>
+                        <span class="tag">Laravel</span>
+                        <span class="tag">Server</span>
+                    </div>
+                </div>
+
+                <div class="lang-card" onclick="showDetails('ruby')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/upload.wikimedia.org/8b68322c0fa8b1f1da740033ed5d47d2821d2dc2.png" alt="Ruby" class="lang-icon">
+                    <h3>Ruby</h3>
+                    <p>Focado na felicidade do dev. Rails framework e startups.</p>
+                    <div class="lang-tags">
+                        <span class="tag">Rails</span>
+                        <span class="tag">Startup</span>
+                        <span class="tag">Produtivo</span>
+                    </div>
+                </div>
+
+                <div class="lang-card" onclick="showDetails('react')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/upload.wikimedia.org/679fd12bbbb776c0f162b85bb952d5de15701406.png" alt="React" class="lang-icon">
+                    <h3>React</h3>
+                    <p>Biblioteca UI da Meta. Componentes, hooks e ecossistema gigante.</p>
+                    <div class="lang-tags">
+                        <span class="tag">Frontend</span>
+                        <span class="tag">Components</span>
+                        <span class="tag">Meta</span>
+                    </div>
+                </div>
+
+                <div class="lang-card" onclick="showDetails('nodejs')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.freepng.com/8c961c8fe18afadc59714b7cd70d032f36bf732e.jpg" alt="Node.js" class="lang-icon">
+                    <h3>Node.js</h3>
+                    <p>JavaScript no servidor. Runtime rápido, event-driven e escalável.</p>
+                    <div class="lang-tags">
+                        <span class="tag">Backend</span>
+                        <span class="tag">Runtime</span>
+                        <span class="tag">APIs</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tutoriais" class="tutorial-section fade-in">
+            <div class="section-header">
+                <h2>📚 Tutoriais Passo a Passo</h2>
+                <p>Do básico ao avançado para cada linguagem</p>
+            </div>
+
+            <div class="tutorial-grid">
+                <div class="tutorial-card">
+                    <h4>🐍 Python Mastery</h4>
+                    <ul>
+                        <li>Instalação e configuração do ambiente</li>
+                        <li>Sintaxe básica: variáveis, tipos, operadores</li>
+                        <li>Estruturas de controle: if, for, while</li>
+                        <li>Funções e escopo de variáveis</li>
+                        <li>OOP: Classes, herança, polimorfismo</li>
+                        <li>Manipulação de arquivos e dados</li>
+                        <li>PIP e gerenciamento de pacotes</li>
+                        <li>Virtual environments (venv)</li>
+                        <li>Decorators e generators</li>
+                        <li>Web scraping com BeautifulSoup</li>
+                        <li>APIs REST com Flask/FastAPI</li>
+                        <li>Data Science: Pandas, NumPy, Matplotlib</li>
+                    </ul>
+                </div>
+
+                <div class="tutorial-card">
+                    <h4>☕ Java Enterprise</h4>
+                    <ul>
+                        <li>JDK, JRE e JVM explicados</li>
+                        <li>Sintaxe Java vs outras linguagens</li>
+                        <li>OOP avançado: abstract, interface</li>
+                        <li>Coleções: List, Set, Map</li>
+                        <li>Streams e Lambda expressions</li>
+                        <li>Tratamento de exceções</li>
+                        <li>Multithreading e concorrência</li>
+                        <li>JDBC e conexão com banco</li>
+                        <li>Spring Boot básico</li>
+                        <li>Spring Boot avançado: Security, JPA</li>
+                        <li>Microserviços com Spring Cloud</li>
+                        <li>Deploy em nuvem (AWS/Azure)</li>
+                    </ul>
+                </div>
+
+                <div class="tutorial-card">
+                    <h4>🎮 Lua para Games</h4>
+                    <ul>
+                        <li>Instalação e LuaRocks</li>
+                        <li>Tables: o coração do Lua</li>
+                        <li>Metatables e metamethods</li>
+                        <li>Coroutines e programação assíncrona</li>
+                        <li>Integração com C/C++</li>
+                        <li>Roblox Studio básico</li>
+                        <li>Roblox: scripting avançado</li>
+                        <li>Garmin/WoW addons</li>
+                        <li>Love2D game framework</li>
+                        <li>Optimização de scripts Lua</li>
+                        <li>Debug e profiling</li>
+                    </ul>
+                </div>
+
+                <div class="tutorial-card">
+                    <h4>⚡ Rust Systems</h4>
+                    <ul>
+                        <li>Ownership e borrowing</li>
+                        <li>Lifetimes explicado visualmente</li>
+                        <li>Structs e enums pattern matching</li>
+                        <li>Traits e generics</li>
+                        <li>Smart pointers: Box, Rc, RefCell</li>
+                        <li>Concorrência sem data races</li>
+                        <li>Unsafe Rust (quando usar)</li>
+                        <li>Cargo e gerenciamento de crates</li>
+                        <li>WebAssembly com Rust</li>
+                        <li>Async/await e Tokio</li>
+                        <li>Integração Web: Actix, Rocket</li>
+                    </ul>
+                </div>
+
+                <div class="tutorial-card">
+                    <h4>🌐 JavaScript Moderno</h4>
+                    <ul>
+                        <li>ES6+ features essenciais</li>
+                        <li>Arrow functions e destructuring</li>
+                        <li>Promises e async/await</li>
+                        <li>Fetch API e AJAX</li>
+                        <li>DOM manipulation avançada</li>
+                        <li>Event bubbling e delegation</li>
+                        <li>Closures e scope chain</li>
+                        <li>Prototypes e this keyword</li>
+                        <li>Modules: import/export</li>
+                        <li>LocalStorage e SessionStorage</li>
+                        <li>WebSockets em tempo real</li>
+                        <li>Service Workers e PWA</li>
+                    </ul>
+                </div>
+
+                <div class="tutorial-card">
+                    <h4>🛠️ DevOps & Tools</h4>
+                    <ul>
+                        <li>Git: commit, branch, merge, rebase</li>
+                        <li>GitHub: PRs, Actions, Pages</li>
+                        <li>Docker: containers e images</li>
+                        <li>Docker Compose multi-container</li>
+                        <li>Kubernetes básico</li>
+                        <li>CI/CD pipelines</li>
+                        <li>Linux command line essencial</li>
+                        <li>Shell scripting bash</li>
+                        <li>Nginx e configuração de servidor</li>
+                        <li>AWS/Azure/GCP básico</li>
+                        <li>Monitoramento e logs</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="editores" class="editor-section fade-in">
+            <div class="section-header">
+                <h2>💻 Editores de Código</h2>
+                <p>Ambientes de desenvolvimento profissionais pré-configurados</p>
+            </div>
+
+            <div class="editor-container">
+                <div class="editor-header">
+                    <div class="editor-dot dot-red"></div>
+                    <div class="editor-dot dot-yellow"></div>
+                    <div class="editor-dot dot-green"></div>
+                    <span class="editor-title">main.py - Aeth's Forum</span>
+                </div>
+                <div class="editor-body">
+                    <div class="editor-sidebar">
+                        <ul class="file-tree">
+                            <li class="active">📄 main.py</li>
+                            <li>📄 app.js</li>
+                            <li>📄 style.css</li>
+                            <li>📄 index.html</li>
+                            <li>📄 server.rs</li>
+                            <li>📄 config.lua</li>
+                            <li>📁 src/</li>
+                            <li>📁 assets/</li>
+                            <li>📁 tests/</li>
+                        </ul>
+                    </div>
+                    <div class="editor-code" id="codeDisplay">
+<span class="code-comment"># Bem-vindo ao Aeth's Forum!</span>
+<span class="code-comment"># Template Python profissional para iniciar</span>
+
+<span class="code-keyword">import</span> asyncio
+<span class="code-keyword">from</span> datetime <span class="code-keyword">import</span> datetime
+
+<span class="code-keyword">class</span> <span class="code-function">AethForum</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(self):
+        self.name = <span class="code-string">"Aeth's Forum"</span>
+        self.level = <span class="code-string">"Mestre"</span>
+        self.started = datetime.now()
+    
+    <span class="code-keyword">async def</span> <span class="code-function">dominar</span>(self, linguagem):
+        <span class="code-keyword">print</span>(<span class="code-string">f"Dominando {linguagem}..."</span>)
+        <span class="code-keyword">await</span> asyncio.sleep(<span class="code-number">1</span>)
+        <span class="code-keyword">return</span> <span class="code-string">f"{linguagem} dominada!"</span>
+
+<span class="code-keyword">async def</span> <span class="code-function">main</span>():
+    forum = AethForum()
+    linguagens = [<span class="code-string">"Python"</span>, <span class="code-string">"Java"</span>, <span class="code-string">"Lua"</span>, <span class="code-string">"Rust"</span>]
+    
+    <span class="code-keyword">for</span> lang <span class="code-keyword">in</span> linguagens:
+        resultado = <span class="code-keyword">await</span> forum.dominar(lang)
+        <span class="code-keyword">print</span>(resultado)
+
+<span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:
+    asyncio.run(main())
+                    </div>
+                </div>
+            </div>
+
+            <div class="tips-grid" style="margin-top: 2rem;">
+                <div class="tip-card">
+                    <div class="tip-number">01</div>
+                    <h4>VS Code Setup</h4>
+                    <p>Extensões essenciais: Prettier, ESLint, GitLens, Python, Rust Analyzer, Live Server. Tema: Dracula Official. Fonte: JetBrains Mono.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">02</div>
+                    <h4>IntelliJ IDEA</h4>
+                    <p>Perfeito para Java/Kotlin. Ative Power Save mode para bateria. Use Ctrl+Shift+A para achar qualquer ação. Live Templates para código rápido.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">03</div>
+                    <h4>Neovim/Vim</h4>
+                    <p>Modal editing é vida. Aprenda hjkl primeiro. Use :w para salvar, :q para sair. Plugins: Telescope, LSP, Treesitter.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">04</div>
+                    <h4>Sublime Text</h4>
+                    <p>Ultra rápido. Ctrl+P para goto anything. Ctrl+Shift+P para command palette. Multi-cursor com Ctrl+Click. Pacotes: Package Control, Emmet.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="macetes" class="fade-in">
+            <div class="section-header">
+                <h2>🔥 Macetes & Truques Profissionais</h2>
+                <p>Segredos que ninguém te conta nos cursos</p>
+            </div>
+
+            <div class="tutorial-section">
+                <h3 style="color: var(--accent); margin-bottom: 1.5rem;">⌨️ Atalhos Universais (Funcionam em quase todos os editores)</h3>
+                <div class="cheat-grid">
+                    <div class="cheat-item">
+                        <div class="cheat-key">Ctrl + P / Cmd + P</div>
+                        <div class="cheat-desc">Abrir arquivo rapidamente</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">Ctrl + Shift + F</div>
+                        <div class="cheat-desc">Buscar em todos os arquivos</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">Ctrl + D</div>
+                        <div class="cheat-desc">Selecionar próxima ocorrência</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">Ctrl + Shift + L</div>
+                        <div class="cheat-desc">Selecionar todas as ocorrências</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">Alt + Click</div>
+                        <div class="cheat-desc">Múltiplos cursores</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">Ctrl + /</div>
+                        <div class="cheat-desc">Comentar/descomentar linha</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">Ctrl + Shift + K</div>
+                        <div class="cheat-desc">Deletar linha inteira</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">Ctrl + Shift + ↑/↓</div>
+                        <div class="cheat-desc">Mover linha para cima/baixo</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">F12</div>
+                        <div class="cheat-desc">Ir para definição da função</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">Ctrl + `</div>
+                        <div class="cheat-desc">Abrir terminal integrado</div>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--accent); margin: 2rem 0 1.5rem;">🐛 Debugging Pro</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-number">05</div>
+                        <h4>Console.log() Nunca Mais</h4>
+                        <p>Use breakpoints! Clique na linha número para parar a execução. Inspecione variáveis em tempo real. Step over, step into, step out.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-number">06</div>
+                        <h4>Git Bisect</h4>
+                        <p>Encontre exatamente qual commit introduziu o bug. Git bisect start, good, bad. Binary search automático no histórico.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-number">07</div>
+                        <h4>Regex Power</h4>
+                        <p>Aprenda expressões regulares. Substituir em massa, validar emails, extrair dados. Sites: regex101.com, regexr.com.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-number">08</div>
+                        <h4>curl vs Postman</h4>
+                        <p>curl -X POST -H "Content-Type: application/json" -d '{"key":"value"}' url. Mais rápido que abrir Postman.</p>
+                    </div>
+                </div>
+
+                <h3 style="color: var(--accent); margin: 2rem 0 1.5rem;">⚡ Produtividade Máxima</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-number">09</div>
+                        <h4>Snippets Personalizados</h4>
+                        <p>Crie atalhos para código repetitivo. Digite "for" + Tab e gere um loop completo. Configure no VS Code: File > Preferences > User Snippets.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-number">10</div>
+                        <h4>Emmet Abbreviations</h4>
+                        <p>HTML/CSS ultra rápido. div.container>ul>li*5{Item $} gera estrutura completa. Tab para expandir.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-number">11</div>
+                        <h4>Aliases no Terminal</h4>
+                        <p>Adicione no .bashrc: alias gs='git status', alias gp='git pull'. Economize horas por ano digitando menos.</p>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-number">12</div>
+                        <h4>Code Review Checklist</h4>
+                        <p>Sempre revise: 1) Nomenclatura, 2) Complexidade, 3) Testes, 4) Segurança, 5) Performance. Nunca aprove sem olhar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="terminal" class="fade-in">
+            <div class="section-header">
+                <h2>💻 Terminal Mastery</h2>
+                <p>Comandos essenciais para parecer um hacker (e ser produtivo)</p>
+            </div>
+
+            <div class="terminal" id="terminal">
+                <div class="terminal-line" style="animation-delay: 0.1s">
+                    <span class="terminal-prompt">aeth@forum:~$</span>
+                    <span class="terminal-command"> whoami</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 0.3s">
+                    <span class="terminal-output">mestre-programador</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 0.5s">
+                    <span class="terminal-prompt">aeth@forum:~$</span>
+                    <span class="terminal-command"> ls -la skills/</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 0.7s">
+                    <span class="terminal-output">drwxr-xr-x  python javascript rust java lua</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 0.9s">
+                    <span class="terminal-prompt">aeth@forum:~$</span>
+                    <span class="terminal-command"> git commit -m "Dominei tudo"</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 1.1s">
+                    <span class="terminal-output">[main 7d2f9a1] Dominei tudo</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 1.3s">
+                    <span class="terminal-output"> 42 files changed, 1337 insertions(+)</span>
+                </div>
+                <div class="terminal-line" style="animation-delay: 1.5s">
+                    <span class="terminal-prompt">aeth@forum:~$</span>
+                    <span class="cursor"></span>
+                </div>
+            </div>
+
+            <div class="tutorial-section" style="margin-top: 2rem;">
+                <h3 style="color: var(--accent); margin-bottom: 1.5rem;">🎯 Comandos que você PRECISA saber</h3>
+                <div class="cheat-grid">
+                    <div class="cheat-item">
+                        <div class="cheat-key">ls -la</div>
+                        <div class="cheat-desc">Listar arquivos ocultos e permissões</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">cd -</div>
+                        <div class="cheat-desc">Voltar para diretório anterior</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">mkdir -p pasta/subpasta</div>
+                        <div class="cheat-desc">Criar pastas aninhadas</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">touch arquivo.txt</div>
+                        <div class="cheat-desc">Criar arquivo vazio</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">cat arquivo | grep "texto"</div>
+                        <div class="cheat-desc">Buscar texto em arquivo</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">chmod +x script.sh</div>
+                        <div class="cheat-desc">Tornar executável</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">ps aux | grep node</div>
+                        <div class="cheat-desc">Ver processos rodando</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">kill -9 PID</div>
+                        <div class="cheat-desc">Matar processo travado</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">tar -czvf backup.tar.gz pasta/</div>
+                        <div class="cheat-desc">Compactar com gzip</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">ssh usuario@servidor</div>
+                        <div class="cheat-desc">Conectar servidor remoto</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">scp arquivo user@host:/path</div>
+                        <div class="cheat-desc">Copiar arquivo via SSH</div>
+                    </div>
+                    <div class="cheat-item">
+                        <div class="cheat-key">df -h</div>
+                        <div class="cheat-desc">Ver espaço em disco</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tutorial-section fade-in">
+            <div class="section-header">
+                <h2>🎬 Edição & Clipes Pro</h2>
+                <p>Técnicas avançadas de edição de código e workflow</p>
+            </div>
+
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-number">13</div>
+                    <h4>Refactoring Seguro</h4>
+                    <p>Use F2 (Rename Symbol) ao invés de Find & Replace. Renomeia variáveis em todo o projeto sem quebrar nada.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">14</div>
+                    <h4>Git Stash</h4>
+                    <p>git stash salva mudanças temporariamente. git stash pop recupera. Perfeito para trocar de branch rápido.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">15</div>
+                    <h4>Code Folding</h4>
+                    <p>Colapse funções e classes. Ctrl+Shift+[ para fechar, Ctrl+Shift+] para abrir. Foque no que importa.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">16</div>
+                    <h4>Split Editor</h4>
+                    <p>Ctrl+\ divide a tela. Veja HTML e CSS lado a lado. Ou teste e código simultaneamente.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">17</div>
+                    <h4>Minimap Navigation</h4>
+                    <p>Ative a minimapa no VS Code. Navegue em arquivos grandes como um GPS. Clique para teleportar.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-number">18</div>
+                    <h4>Auto Format</h4>
+                    <p>Shift+Alt+F formata código automaticamente. Mantenha estilo consistente sem esforço. Configure .prettierrc.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Owner Profile Section - EXATAMENTE como na imagem -->
+    <section class="owner-section">
+        <div class="owner-container">
+            <div class="owner-banner"></div>
+            <div class="owner-avatar-wrapper">
+                <div class="owner-avatar">
+                    <img src="https://i.imgur.com/Tp9XgmY.png" alt="Santtzz" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%232d2d3a%22 width=%22100%22 height=%22100%22/><text x=%2250%22 y=%2250%22 font-family=%22Arial%22 font-size=%2240%22 fill=%22white%22 text-anchor=%22middle%22 dy=%22.3em%22>S</text></svg>'">
+                </div>
+                <div class="owner-status"></div>
+            </div>
+            
+            <div class="owner-info">
+                <div class="owner-header">
+                    <h2 class="owner-name">S𝒂𝒏𝒕𝒕𝒛</h2>
+                    <div class="owner-badges">
+                        <span class="badge badge-owner">👑</span>
+                        <span class="badge badge-verified">✓</span>
+                    </div>
+                </div>
+                
+                <div class="owner-username">santtzzxx0791 •
+                𝕺𝖜𝖓𝖊𝖗 𝕮𝖊𝖓𝖙𝖗𝖆𝖑 ⚡ SFC 🔮</div>
+                
+                <div class="owner-servers">
+                    <div class="server-icons">
+                        <div class="server-icon" style="background: #5865F2;">D</div>
+                        <div class="server-icon" style="background: #EB459E;">⚡</div>
+                        <div class="server-icon" style="background: #3ba55d;">S</div>
+                    </div>
+                    <span>7 servidores mútuos</span>
+                </div>
+
+                <div class="owner-actions">
+                    <button class="action-btn">
+                        <span>💬</span>
+                        <span>Mensagem</span>
+                    </button>
+                    <button class="action-btn">
+                        <span>📞</span>
+                        <span>Chamada de voz</span>
+                    </button>
+                    <button class="action-btn">
+                        <span>📹</span>
+                        <span>Chamada de vídeo</span>
+                    </button>
+                    <button class="action-btn">
+                        <span>👤</span>
+                        <span>Adicionar amigo</span>
+                    </button>
+                </div>
+
+                <div class="owner-about">
+                    <div class="about-title">Sobre mim</div>
+                    <div class="about-content">
+                        <h3>CENTRAL DIVULGAÇÕES</h3>
+                        <p>👋 | Seja bem-vindo(a) à Central Divulgações!</p>
+                        <p>🌐 | O lugar certo para divulgar, crescer e alcançar mais pessoas!</p>
+                        <p><a href="#" class="discord-link">https://discord.gg/ug7Ec6AFET</a></p>
+                    </div>
+                    <div class="owner-since">
+                        <span>🎂</span>
+                        <span>Membro desde 7 de ago. de 2025</span>
+                    </div>
+                </div>
+
+                <div class="owner-note">
+                    <span>Nota (visível apenas para você)</span>
+                    <span>📝</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">⚡ Aeth's Fórum</div>
+            <p class="footer-text">
+                Criado por S𝒂𝒏𝒕𝒕𝒛 • Mestre da Programação<br>
+                "Do zero ao profissional. Quem ler já vira pro."
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem;">
+                © 2025 Aeth's Fórum. Todos os direitos reservados.<br>
+                Compartilhe conhecimento. Edite como mestre.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Partículas animadas
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Fade in animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const search = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.lang-card, .tutorial-card, .tip-card');
+            
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(search)) {
+                    card.style.display = 'block';
+                    card.style.opacity = '1';
+                } else {
+                    card.style.opacity = '0.3';
+                }
+                
+                if (search === '') {
+                    card.style.opacity = '1';
+                }
+            });
+        });
+
+        // Language details modal (simulated)
+        function showDetails(lang) {
+            const messages = {
+                python: '🐍 Python: A linguagem mais amigável para iniciantes. Foco em legibilidade e simplicidade.',
+                java: '☕ Java: "Write once, run anywhere". Robusta, tipada e perfeita para grandes empresas.',
+                lua: '🎮 Lua: Leve, rápida e perfeita para games. Usada em Roblox, WoW e muito mais.',
+                rust: '⚡ Rust: Segurança de memória sem garbage collector. O futuro dos sistemas.',
+                javascript: '🌐 JavaScript: A linguagem da web. Roda em todo lugar.',
+                typescript: '📘 TypeScript: JavaScript com tipos. Escalabilidade garantida.',
+                go: '🐹 Go: Simples, rápida e perfeita para cloud e microserviços.',
+                csharp: '🎯 C#: Poder da Microsoft. Unity, .NET e enterprise.',
+                cpp: '⚙️ C++: Performance máxima. Games, SO e sistemas críticos.',
+                swift: '🍎 Swift: Apple ecosystem. iOS moderno e seguro.',
+                kotlin: '🤖 Kotlin: Android oficial. Concisa e expressiva.',
+                php: '🐘 PHP: 80% da web roda PHP. Laravel é incrível.',
+                ruby: '💎 Ruby: Otimizada para a felicidade do desenvolvedor.',
+                react: '⚛️ React: Biblioteca UI mais popular. Componentes reutilizáveis.',
+                nodejs: '🟢 Node.js: JavaScript no servidor. Event-driven e escalável.'
+            };
+            
+            // Create toast notification
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 2rem;
+                right: 2rem;
+                background: var(--card);
+                color: white;
+                padding: 1.5rem;
+                border-radius: 12px;
+                border: 1px solid var(--accent);
+                box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+                z-index: 9999;
+                max-width: 400px;
+                animation: slideIn 0.3s ease;
+            `;
+            toast.textContent = messages[lang] || 'Linguagem selecionada!';
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Terminal typing effect
+        const terminalLines = [
+            { prompt: 'aeth@forum:~$', cmd: ' npm install -g knowledge', output: '+ knowledge@∞ installed successfully' },
+            { prompt: 'aeth@forum:~$', cmd: ' ./become-master.sh', output: 'Iniciando transformação...' },
+            { prompt: 'aeth@forum:~$', cmd: ' echo $SKILL_LEVEL', output: 'PROFESSIONAL' }
+        ];
+
+        let lineIndex = 0;
+        setInterval(() => {
+            if (lineIndex < terminalLines.length) {
+                const terminal = document.getElementById('terminal');
+                const line = terminalLines[lineIndex];
+                
+                const newLine = document.createElement('div');
+                newLine.className = 'terminal-line';
+                newLine.style.animationDelay = '0s';
+                newLine.innerHTML = `
+                    <span class="terminal-prompt">${line.prompt}</span>
+                    <span class="terminal-command"> ${line.cmd}</span>
+                `;
+                
+                const outputLine = document.createElement('div');
+                outputLine.className = 'terminal-line';
+                outputLine.style.animationDelay = '0.2s';
+                outputLine.innerHTML = `<span class="terminal-output">${line.output}</span>`;
+                
+                terminal.appendChild(newLine);
+                setTimeout(() => terminal.appendChild(outputLine), 200);
+                
+                lineIndex++;
+            }
+        }, 5000);
+
+        // Add animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Easter egg - Konami code
+        let konamiCode = [];
+        const konamiSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        
+        document.addEventListener('keydown', (e) => {
+            konamiCode.push(e.key);
+            konamiCode = konamiCode.slice(-10);
+            
+            if (konamiCode.join(',') === konamiSequence.join(',')) {
+                document.body.style.filter = 'hue-rotate(180deg)';
+                setTimeout(() => {
+                    document.body.style.filter = '';
+                    alert('🎮 Modo Mestre Ativado! Você desbloqueou o segredo!');
+                }, 1000);
+            }
+        });
+
+        // Copy code functionality
+        document.querySelectorAll('.code-block').forEach(block => {
+            const btn = document.createElement('button');
+            btn.className = 'copy-btn';
+            btn.textContent = 'Copiar';
+            btn.onclick = () => {
+                const code = block.textContent;
+                navigator.clipboard.writeText(code);
+                btn.textContent = 'Copiado!';
+                setTimeout(() => btn.textContent = 'Copiar', 2000);
+            };
+            block.appendChild(btn);
+        });
+    </script>
+</body>
+  </html>
